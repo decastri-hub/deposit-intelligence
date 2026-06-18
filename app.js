@@ -356,6 +356,52 @@ function renderDashboardCharts() {
       }
     }
   });
+
+  const btn30d = document.getElementById('btn-flow-30d');
+  const btn90d = document.getElementById('btn-flow-90d');
+
+  if (btn30d && btn90d) {
+    btn30d.addEventListener('click', () => {
+      btn30d.classList.add('active');
+      btn90d.classList.remove('active');
+
+      let lastVal = 4.82;
+      if (state.tabletop.active) {
+        if (state.selectedScenario === 'shock') lastVal = 4.802;
+        else if (state.selectedScenario === 'contagion') lastVal = 4.68;
+      }
+
+      state.charts.dashboard.data.labels = ['May 15', 'May 20', 'May 25', 'May 30', 'Jun 04', 'Jun 09', 'Jun 14'];
+      state.charts.dashboard.data.datasets[0].data = [4.75, 4.78, 4.81, 4.79, 4.83, 4.80, lastVal];
+      state.charts.dashboard.data.datasets[1].data = [4.20, 4.22, 4.25, 4.24, 4.28, 4.27, 4.30];
+      state.charts.dashboard.update();
+    });
+
+    btn90d.addEventListener('click', () => {
+      btn90d.classList.add('active');
+      btn30d.classList.remove('active');
+
+      let lastVal = 4.82;
+      if (state.tabletop.active) {
+        if (state.selectedScenario === 'shock') lastVal = 4.802;
+        else if (state.selectedScenario === 'contagion') lastVal = 4.68;
+      }
+
+      state.charts.dashboard.data.labels = [
+        'Mar 15', 'Mar 22', 'Mar 29', 'Apr 05', 'Apr 12', 'Apr 19', 'Apr 26',
+        'May 03', 'May 10', 'May 17', 'May 24', 'May 31', 'Jun 07', 'Jun 14'
+      ];
+      state.charts.dashboard.data.datasets[0].data = [
+        4.65, 4.68, 4.70, 4.72, 4.71, 4.74, 4.73,
+        4.75, 4.76, 4.78, 4.81, 4.79, 4.83, lastVal
+      ];
+      state.charts.dashboard.data.datasets[1].data = [
+        4.10, 4.12, 4.14, 4.16, 4.15, 4.18, 4.17,
+        4.20, 4.21, 4.22, 4.25, 4.24, 4.28, 4.30
+      ];
+      state.charts.dashboard.update();
+    });
+  }
 }
 
 // 4. Render Runoff Forecasting Charts
@@ -1769,7 +1815,7 @@ window.adjustSlider = function (sliderId, delta) {
             checklistCard.style.display = 'block';
             document.getElementById('tabletop-scenario-title').textContent = "Scenario 5: 'Live Boardroom Drill'";
             document.getElementById('label-step-1').innerHTML = `
-              <strong>Step 1:</strong> Open the Deposit Intelligence Agent drawer in top-right header.
+              <strong>Step 1:</strong> Open the Deposit Intelligence Agent drawer in bottom-right corner.
             `;
             document.getElementById('label-step-2').innerHTML = `
               <strong>Step 2:</strong> Run the Boardroom Drill query to execute Looker semantic routing.
