@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiserv Deposit Intelligence</title>
+  <meta name="description"
+    content="Predictive analytics, flight risk identification, and deposit price optimization dashboard for banking executives.">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Chart.js CDN for interactive visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <img
+          src="https://www.fiserv.com/content/dam/fiserv-ent/final-files/digital-graphics/fiserv-com-graphics/fiserv-logo-orange-ff6600.svg"
+          alt="Fiserv Logo" class="logo-img">
+        <span class="logo-subtitle">Deposit Intelligence</span>
+      </div>
+
+      <nav style="flex-grow: 1;">
+        <ul class="nav-menu">
+          <li class="nav-item active" data-target="dashboard">
+            <a href="#dashboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+              Executive Summary
+            </a>
+          </li>
+          <li class="nav-item" data-target="forecasting">
+            <a href="#forecasting">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+                <path d="M3 20h18"></path>
+              </svg>
+              Runoff Forecasting
+            </a>
+          </li>
+          <li class="nav-item" data-target="risk">
+            <a href="#risk">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+                </path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              Flight Risk Scoring
+            </a>
+          </li>
+          <li class="nav-item" data-target="optimization">
+            <a href="#optimization">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="16"></line>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+              </svg>
+              Price Optimization
+            </a>
+          </li>
+          <li class="nav-item" data-target="activation">
+            <a href="#activation">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+              Decision Activation Engine
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="stream-status">
+          <div class="pulse-dot"></div>
+          <span>Signal Stream Active</span>
+        </div>
+        <div class="user-profile">
+          <div class="avatar">WS</div>
+          <div class="user-info">
+            <span class="username">Walter Sobchak</span>
+            <span class="user-role">EVP of Treasury</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Layout Content -->
+    <main class="main-layout">
+      <!-- Header -->
+      <header class="header">
+        <h1 class="page-title" id="page-display-title">Executive Summary</h1>
+        <div class="header-actions">
+          <div class="search-bar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" placeholder="Search accounts, flows, scenarios..." id="global-search">
+          </div>
+          <div class="global-stats">
+            <div class="stat-pill">
+              <span class="stat-pill-label">Total Deposits</span>
+              <span class="stat-pill-val" id="total-deposit-top">$4.82B</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-pill-label">24h Net Flow</span>
+              <span class="stat-pill-val down" id="net-flow-top">-$1.42M</span>
+            </div>
+          </div>
+          <div class="icon-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <div class="notification-badge"></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- View Containers -->
+      <div class="view-container">
+
+        <!-- ==================== EXECUTIVE SUMMARY (DASHBOARD) ==================== -->
+        <section id="dashboard-view" class="view-page active">
+          <!-- Executive Alert Banner -->
+          <div class="alert-banner" id="agentic-alert-banner">
+            <div class="alert-banner-header">
+              <div class="alert-badge">
+                <span class="pulse-dot"
+                  style="background-color: var(--danger); box-shadow: 0 0 8px var(--danger); margin:0;"></span>
+                Fiserv Deposit Intelligence: Detected Outflow Alert
+              </div>
+              <span class="alert-time">6:30 AM Today</span>
+            </div>
+            <div class="alert-banner-body">
+              <div class="alert-banner-title">Acute Liquidity Drain Detected: CRE Segment</div>
+              <p class="alert-banner-desc">
+                <strong>$18.5M</strong> in outbound flows to competitor <strong>Cymbal Bank</strong> detected in the
+                last 48 hours. Projected 30-day runoff for this cohort is <strong>$65M</strong>. Replacement cost via
+                FHLB advances (5.40%) will compress NIM by <strong>6 basis points</strong>.
+              </p>
+            </div>
+            <div class="alert-banner-actions">
+              <button class="action-btn" id="alert-action-review"
+                style="background: linear-gradient(135deg, var(--warning), #ff5000); color: var(--bg-main);">Review
+                Runoff Mitigation</button>
+              <button class="btn-secondary" id="alert-action-forward"
+                style="padding: 8px 16px; font-size: 0.8rem; border-color: rgba(255, 255, 255, 0.15);">Forward to ALCO
+                Committee</button>
+            </div>
+          </div>
+
+
+
+          <!-- Metric Grid -->
+          <div class="dashboard-grid">
+            <div class="glass-card metric-card">
+              <div class="metric-header">
+                <span class="metric-title">Deposit Base</span>
+                <div class="metric-icon-box cyan">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="metric-body">
+                <div class="metric-value">$4,821,450,000</div>
+              </div>
+              <div class="metric-footer">
+                <span class="trend-badge up">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="18 15 12 9 6 15"></polyline>
+                  </svg>
+                  0.8%
+                </span>
+                <span style="color: var(--text-dark);">vs last month</span>
+              </div>
+            </div>
+
+            <div class="glass-card metric-card">
+              <div class="metric-header">
+                <span class="metric-title">Forecasted 30d Runoff</span>
+                <div class="metric-icon-box danger">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline>
+                    <polyline points="17 18 23 18 23 12"></polyline>
+                  </svg>
+                </div>
+              </div>
+              <div class="metric-body">
+                <div class="metric-value">$142.8M</div>
+              </div>
+              <div class="metric-footer">
+                <span class="trend-badge down">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                  2.4%
+                </span>
+                <span style="color: var(--text-dark);">acceleration risk</span>
+              </div>
+            </div>
+
+            <div class="glass-card metric-card">
+              <div class="metric-header">
+                <span class="metric-title">At-Risk Balances</span>
+                <div class="metric-icon-box purple">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+                    </path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                  </svg>
+                </div>
+              </div>
+              <div class="metric-body">
+                <div class="metric-value">$684.2M</div>
+              </div>
+              <div class="metric-footer">
+                <span style="color: var(--warning); font-weight: 600;">84 Accounts</span>
+                <span style="color: var(--text-dark);">above score 75</span>
+              </div>
+            </div>
+
+            <div class="glass-card metric-card">
+              <div class="metric-header">
+                <span class="metric-title">Price NIM Opportunity</span>
+                <div class="metric-icon-box success">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                  </svg>
+                </div>
+              </div>
+              <div class="metric-body">
+                <div class="metric-value">+$8.4M</div>
+              </div>
+              <div class="metric-footer">
+                <span style="color: var(--success); font-weight: 600;">Optimized</span>
+                <span style="color: var(--text-dark);">via dynamic pricing</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts & Alerts Row -->
+          <div class="split-row">
+            <!-- Left panel: Inflow / Outflow Overview Chart -->
+            <div class="glass-card">
+              <div class="chart-header">
+                <h3 class="chart-title">Net Deposit Flow Trend</h3>
+                <div class="chart-actions">
+                  <button class="btn-pill active">30 Days</button>
+                  <button class="btn-pill">90 Days</button>
+                </div>
+              </div>
+              <div style="height: 320px; position: relative;">
+                <canvas id="overview-chart"></canvas>
+              </div>
+            </div>
+
+            <!-- Right panel: Cross-Bank Money Movement Alert Feed -->
+            <div class="glass-card feed-panel">
+              <div class="chart-header">
+                <h3 class="chart-title">Cross-Bank Alert Feed</h3>
+                <div class="stream-status">
+                  <div class="pulse-dot"></div>
+                  <span>Real-time</span>
+                </div>
+              </div>
+              <div class="feed-container" id="live-alert-feed">
+                <!-- Javascript will populate this in app.js -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== RUNOFF FORECASTING ==================== -->
+        <section id="forecasting-view" class="view-page">
+          <div class="forecast-layout">
+            <!-- Left panel: Big Forecast Chart -->
+            <div class="glass-card">
+              <div class="chart-header">
+                <h3 class="chart-title">Deposit Runoff Projections (12 Months)</h3>
+                <div class="chart-actions">
+                  <button class="btn-pill active" id="scenario-baseline-btn">Baseline</button>
+                  <button class="btn-pill" id="scenario-stress-btn">Stress Scenario</button>
+                </div>
+              </div>
+              <div style="height: 420px; position: relative;">
+                <canvas id="runoff-chart"></canvas>
+              </div>
+            </div>
+
+            <!-- Right panel: Interactive Scenario Modifiers -->
+            <div class="sidebar-controls">
+              <div class="glass-card">
+                <h3 class="chart-title" style="margin-bottom: 20px;">Stress Controls</h3>
+
+                <div class="control-group" style="margin-bottom: 24px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 4px;">
+                    <span class="control-label">Interest Rate Change (Fed)</span>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                      <button class="btn-adjust" onclick="adjustSlider('control-fed-rate', -25)">-</button>
+                      <span class="control-value" id="val-fed-rate"
+                        style="margin: 0; min-width: 55px; text-align: center;">+0 bps</span>
+                      <button class="btn-adjust" onclick="adjustSlider('control-fed-rate', 25)">+</button>
+                    </div>
+                  </div>
+                  <input type="range" class="control-input" id="control-fed-rate" min="-100" max="200" step="25"
+                    value="0">
+                </div>
+
+                <div class="control-group" style="margin-bottom: 24px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 4px;">
+                    <span class="control-label">Competitor Spread Increase</span>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                      <button class="btn-adjust" onclick="adjustSlider('control-comp-rate', -25)">-</button>
+                      <span class="control-value" id="val-comp-rate"
+                        style="margin: 0; min-width: 55px; text-align: center;">+25 bps</span>
+                      <button class="btn-adjust" onclick="adjustSlider('control-comp-rate', 25)">+</button>
+                    </div>
+                  </div>
+                  <input type="range" class="control-input" id="control-comp-rate" min="0" max="150" step="25"
+                    value="25">
+                </div>
+
+                <div class="control-group" style="margin-bottom: 24px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 4px;">
+                    <span class="control-label">Commercial Beta Sensitivity</span>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                      <button class="btn-adjust" onclick="adjustSlider('control-beta', -5)">-</button>
+                      <span class="control-value" id="val-beta"
+                        style="margin: 0; min-width: 55px; text-align: center;">45%</span>
+                      <button class="btn-adjust" onclick="adjustSlider('control-beta', 5)">+</button>
+                    </div>
+                  </div>
+                  <input type="range" class="control-input" id="control-beta" min="10" max="90" step="5" value="45">
+                </div>
+              </div>
+
+              <!-- Quick Forecast Analytics Card -->
+              <div class="glass-card">
+                <h3 class="chart-title" style="margin-bottom: 12px;">Key Runoff Insights</h3>
+                <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 12px;">
+                  Under current parameters, commercial runoff is expected to accelerate in Q3 due to regional competitor
+                  yield differentials.
+                </p>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                  <div style="display: flex; justify-content: space-between; font-size: 0.75rem;">
+                    <span>Peak Outflow Month:</span>
+                    <span style="color: var(--danger); font-weight: 600;">August 2026</span>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; font-size: 0.75rem;">
+                    <span>Projected Stable Base:</span>
+                    <span style="color: var(--success); font-weight: 600;">$4.42B (91.7%)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== FLIGHT RISK SCORING ==================== -->
+        <section id="risk-view" class="view-page">
+          <div class="glass-card">
+            <div class="chart-header">
+              <h3 class="chart-title">Flight Risk Registry</h3>
+              <div class="chart-actions" style="display: flex; gap: 12px;">
+                <select class="select-dropdown" id="risk-filter-level"
+                  style="padding: 6px 12px; font-size: 0.75rem; border-radius: 20px;">
+                  <option value="all">All Risk Levels</option>
+                  <option value="high">High Risk (75+)</option>
+                  <option value="medium">Medium Risk (40-74)</option>
+                </select>
+                <select class="select-dropdown" id="risk-filter-size"
+                  style="padding: 6px 12px; font-size: 0.75rem; border-radius: 20px;">
+                  <option value="all">All Balance Sizes</option>
+                  <option value="large">Over $10M</option>
+                  <option value="medium">Between $1M - $10M</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Table of Flight Risk accounts -->
+            <div class="table-panel">
+              <table class="flight-risk-table">
+                <thead>
+                  <tr>
+                    <th>Depositor Account</th>
+                    <th>Relationship Manager</th>
+                    <th>Current Balance</th>
+                    <th>Flight Risk Score</th>
+                    <th>Primary Risk Driver</th>
+                    <th>Flow Vector</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="risk-table-body">
+                  <!-- JavaScript will dynamically fill risk accounts here -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PRICE OPTIMIZATION ==================== -->
+        <section id="optimization-view" class="view-page">
+          <div class="price-layout">
+            <!-- Left panel: NIM Optimizing chart and beta curves -->
+            <div class="glass-card">
+              <div class="chart-header">
+                <h3 class="chart-title">Deposit Price Elasticity & NIM Curve</h3>
+                <div class="chart-actions">
+                  <span
+                    style="font-size: 0.8rem; color: var(--text-muted); display: flex; align-items: center; gap: 4px;">
+                    <span
+                      style="display:inline-block; width:10px; height:10px; background-color: var(--primary); border-radius: 50%;"></span>
+                    Balance Retention
+                    <span
+                      style="display:inline-block; width:10px; height:10px; background-color: var(--secondary); border-radius: 50%; margin-left: 8px;"></span>
+                    Net Interest Margin
+                  </span>
+                </div>
+              </div>
+              <div style="height: 380px; position: relative;">
+                <canvas id="elasticity-chart"></canvas>
+              </div>
+            </div>
+
+            <!-- Right panel: Interactive Rate Calculator -->
+            <div class="sidebar-controls">
+              <div class="glass-card calculator-card">
+                <div
+                  style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px; border-bottom: 1px solid var(--card-border); padding-bottom: 12px;">
+                  <h3 class="chart-title" style="margin: 0; font-size: 1.05rem;">Rate Optimization</h3>
+                  <select class="select-dropdown" id="pricing-sandbox-mode"
+                    style="padding: 4px 10px; font-size: 0.72rem; border-radius: 8px;">
+                    <option value="global">Global Portfolio</option>
+                    <option value="cre">Nassau CRE ($280M)</option>
+                  </select>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: -8px; margin-bottom: 10px;">
+                  Optimize pricing dynamically. Balance interest expense against runoff costs.
+                </p>
+
+                <div class="control-group">
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 4px;">
+                    <span class="control-label" id="calc-label-slider">Proposed APY Increase</span>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                      <button class="btn-adjust" onclick="adjustSlider('calc-apy-increase', -10)">-</button>
+                      <span class="control-value" id="val-calc-apy"
+                        style="margin: 0; min-width: 55px; text-align: center;">+40 bps</span>
+                      <button class="btn-adjust" onclick="adjustSlider('calc-apy-increase', 10)">+</button>
+                    </div>
+                  </div>
+                  <input type="range" class="control-input" id="calc-apy-increase" min="0" max="150" step="10"
+                    value="40">
+                </div>
+
+                <div class="calc-result-box">
+                  <div class="calc-result-title">Projected Retention</div>
+                  <div class="calc-result-value" id="calc-retention-val">97.8%</div>
+                  <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 4px;" id="calc-retention-sub">
+                    Retained Balances: $4.71B</div>
+                </div>
+
+                <div class="calc-result-box"
+                  style="background: rgba(157, 78, 221, 0.03); border-color: rgba(157, 78, 221, 0.2);">
+                  <div class="calc-result-title">Net Margin Benefit</div>
+                  <div class="calc-result-value" id="calc-margin-val" style="color: var(--secondary);">+$4.21M</div>
+                  <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 4px;" id="calc-margin-sub">VS
+                    Static Rates</div>
+                </div>
+
+                <!-- Alert indicators -->
+                <div class="liquidity-policy-badge" id="calc-policy-breach-badge"
+                  style="display: none; background: rgba(255, 0, 127, 0.15); border: 1px solid var(--danger); color: var(--danger); border-radius: 8px; padding: 10px; font-size: 0.72rem; text-align: center; font-weight: 600; margin-top: 4px; box-shadow: 0 0 10px rgba(255, 0, 127, 0.1);">
+                  🚨 CRITICAL: Liquidity falls below policy limits!
+                </div>
+                <div class="optimal-price-badge" id="calc-optimal-badge"
+                  style="display: none; background: rgba(0, 245, 212, 0.15); border: 1px solid var(--success); color: var(--success); border-radius: 8px; padding: 10px; font-size: 0.72rem; text-align: center; font-weight: 600; margin-top: 4px; box-shadow: 0 0 10px rgba(0, 245, 212, 0.1);">
+                  ✔ OPTIMAL CLEARING PRICE (Saves $2.80M vs matching)
+                </div>
+
+                <button class="action-btn" style="width:100%; padding: 12px; margin-top: 8px;"
+                  id="apply-optimized-rates">Publish Rates to Core</button>
+              </div>
+
+              <!-- Recommendation Engine -->
+              <div class="glass-card">
+                <h3 class="chart-title" style="margin-bottom: 12px; font-size: 0.95rem;">System Recommendation</h3>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.75rem;">
+                  <li style="display: flex; gap: 8px; align-items: flex-start;">
+                    <span style="color: var(--success); font-weight: bold;">✔</span>
+                    <span>Increase HNW Savings yields by 35bps immediately.</span>
+                  </li>
+                  <li style="display: flex; gap: 8px; align-items: flex-start;">
+                    <span style="color: var(--success); font-weight: bold;">✔</span>
+                    <span>Launch targeted 6-Month Promo CD at 4.65% to accounts with flight risk score >80.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== DECISION ACTIVATION ENGINE ==================== -->
+        <section id="activation-view" class="view-page">
+          <!-- Hub Header and explanation -->
+          <div class="glass-card"
+            style="margin-bottom: 24px; padding: 24px; background: linear-gradient(135deg, rgba(9, 14, 37, 0.95), rgba(157, 78, 221, 0.05));">
+            <h2 style="font-family:'Outfit'; font-size:1.5rem; margin-bottom: 8px;">Decision Activation Engine</h2>
+            <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.5;">
+              The Decision Activation Engine pushes analytics directly to the point of decision across five key banking
+              surfaces. Select an activation mode below to explore its live simulation and evaluate its system
+              capabilities.
+            </p>
+          </div>
+
+          <!-- Grid of 5 surfaces -->
+          <div class="activation-grid">
+
+            <!-- 1. In-Workflow Insights -->
+            <div class="glass-card surface-card" id="surface-embedded">
+              <div class="surface-header">
+                <span class="surface-badge">M1</span>
+                <h3>In-Workflow Insights</h3>
+              </div>
+              <p class="surface-desc">Seamless injection of risk scores directly into CRM &amp; Risk Manager workflows,
+                reaching Relationship Managers instantly at the point of action.</p>
+              <button class="action-btn surface-btn" id="btn-show-embedded-sim">Simulate CRM Insights</button>
+            </div>
+
+            <!-- 2. Strategic Alerts -->
+            <div class="glass-card surface-card" id="surface-feeds">
+              <div class="surface-header">
+                <span class="surface-badge">M2</span>
+                <h3>Strategic Alerts</h3>
+              </div>
+              <p class="surface-desc">Real-time alerts and subscription signal streams delivered natively via BigQuery
+                to notify ALCO only when risk thresholds are breached.</p>
+              <button class="action-btn surface-btn" id="btn-show-feeds-sim">Inspect Strategic Alerts</button>
+            </div>
+
+            <!-- 3. Conversational Analytics -->
+            <div class="glass-card surface-card" id="surface-agentic">
+              <div class="surface-header">
+                <span class="surface-badge">M3</span>
+                <h3>Conversational Analytics</h3>
+              </div>
+              <p class="surface-desc">Natural language queries governed by a Knowledge Catalog and Looker Semantic Layer
+                to guarantee deterministic, hallucination-free answers for executives.</p>
+              <button class="action-btn surface-btn" id="btn-show-agentic-sim">Launch Conversational Analytics</button>
+            </div>
+
+            <!-- 4. Ecosystem Extensions -->
+            <div class="glass-card surface-card" id="surface-marketplace">
+              <div class="surface-header">
+                <span class="surface-badge">M4</span>
+                <h3>Ecosystem Extensions</h3>
+              </div>
+              <p class="surface-desc">API monetization licensing that connects third-party fintechs and extensions
+                directly to your catalog without internal IT effort.</p>
+              <button class="action-btn surface-btn" id="btn-show-marketplace-sim">Explore Ecosystem Extensions</button>
+            </div>
+
+            <!-- 5. Augmented Execution -->
+            <div class="glass-card surface-card" id="surface-decisions">
+              <div class="surface-header">
+                <span class="surface-badge">M5</span>
+                <h3>Augmented Execution</h3>
+              </div>
+              <p class="surface-desc">Autonomous price tuning and optimization workflows staged for compliance-approved
+                Maker/Checker human oversight before execution.</p>
+              <button class="action-btn surface-btn" id="btn-show-decisions-sim">Open Maker/Checker Queue</button>
+            </div>
+
+          </div>
+
+          <!-- Simulator Dynamic Area -->
+          <div class="glass-card simulator-display-panel" id="simulator-display-panel"
+            style="display:none; margin-top:24px; min-height:300px;">
+            <div id="sim-content-placeholder"></div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal: Retention Offer -->
+  <div class="modal-overlay" id="retention-modal">
+    <div class="modal-box">
+      <h3 class="modal-title">Initiate Retention Offer</h3>
+      <p class="modal-desc" id="retention-modal-desc">Configure competitive pricing offer to mitigate flight risk for
+        account.</p>
+
+      <div class="form-group">
+        <label class="form-label">Client Name</label>
+        <input type="text" class="form-input" id="modal-client-name" readonly value="Acme Corp">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Current Balance</label>
+        <input type="text" class="form-input" id="modal-client-balance" readonly value="$15,400,000">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Competitor Match Yield (APY)</label>
+        <input type="text" class="form-input" id="modal-competitor-rate" readonly value="4.85% (Citibank)">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Proposed Relationship Rate Offer</label>
+        <select class="select-dropdown" id="modal-proposed-offer">
+          <option value="match">Full Match (12-Mo Lockup)</option>
+          <option value="partial">Partial Match (4.50% APY + Advisory)</option>
+          <option value="custom">Custom Rate (Enter below)</option>
+        </select>
+      </div>
+
+      <div class="form-group" id="modal-custom-rate-group" style="display: none; margin-top: 12px;">
+        <label class="form-label">Enter Custom APY (%)</label>
+        <input type="number" class="form-input" id="modal-custom-rate-input" placeholder="e.g. 4.75" step="0.05" min="0"
+          max="10" style="background: rgba(255,255,255,0.03); border:1px solid var(--card-border); color:#fff;">
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" id="modal-close-btn">Cancel</button>
+        <button class="action-btn" id="modal-submit-btn">Send Offer to RM</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Fiserv Genome Fraud Triage & Consensus Console -->
+  <div class="modal-overlay" id="fraud-triage-modal"
+    style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(4, 6, 18, 0.85); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; z-index: 1000; opacity: 0; transition: var(--transition);">
+    <div class="modal-box"
+      style="width: 850px; max-width: 90vw; background: var(--bg-sidebar); border: 1px solid var(--card-border); border-radius: 20px; padding: 24px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7); display: grid; grid-template-columns: 1fr 1fr; gap: 24px; transform: scale(0.9); transition: var(--transition);">
+
+      <!-- Left Panel: Explainable AI & SHAP -->
+      <div
+        style="display: flex; flex-direction: column; gap: 14px; border-right: 1px solid rgba(255,255,255,0.06); padding-right: 20px;">
+        <div>
+          <span
+            style="font-size: 0.65rem; background: rgba(255, 30, 0, 0.1); color: var(--danger); padding: 3px 8px; border-radius: 4px; font-weight: 700; text-transform: uppercase;">Consensus
+            Escrow Hold</span>
+          <h3 style="font-size: 1.25rem; font-family: 'Outfit'; margin: 8px 0 4px 0; color: #fff;">Fraud Triage &amp;
+            SHAP Telemetry</h3>
+          <p style="font-size: 0.72rem; color: var(--text-muted); margin: 0;">TXN-RTP-887192 • Arthur Pendelton ($45,000
+            to Cymbal Bank)</p>
+        </div>
+
+        <div class="glass-card"
+          style="padding: 14px; background: rgba(255,255,255,0.01); display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-size: 0.75rem; font-weight: 600;">Ensemble APP Score:</span>
+            <span style="font-size: 1.1rem; font-weight: 700; color: var(--danger);" id="triage-risk-score">96 /
+              100</span>
+          </div>
+          <div style="height: 6px; background: rgba(255,255,255,0.05); border-radius: 3px; overflow: hidden;">
+            <div style="height: 100%; width: 96%; background: linear-gradient(90deg, var(--warning), var(--danger));">
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span class="form-label"
+            style="display: block; margin-bottom: 8px; font-size: 0.68rem; color: var(--text-muted);">Explainable AI
+            (SHAP Weights)</span>
+          <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.72rem;">
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <div style="display: flex; justify-content: space-between;">
+                <span style="color: #fff;">[92% Weight] Cymbal Destination Age (4 Days)</span>
+                <span style="color: var(--danger);">High Alert</span>
+              </div>
+              <div style="font-size: 0.65rem; color: var(--text-muted);">Mule patterns matched: 14 incoming transfers
+                from 6 sister institutions.</div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <div style="display: flex; justify-content: space-between;">
+                <span style="color: #fff;">[78% Weight] Behavioral Cadence Hesitation</span>
+                <span style="color: var(--warning);">Anomaly Flag</span>
+              </div>
+              <div style="font-size: 0.65rem; color: var(--text-muted);">Customer call active during transfer input
+                (12m); typing speed variance.</div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <div style="display: flex; justify-content: space-between;">
+                <span style="color: #fff;">[65% Weight] Transfer Value Velocity Deviation</span>
+                <span style="color: var(--warning);">Anomaly Flag</span>
+              </div>
+              <div style="font-size: 0.65rem; color: var(--text-muted);">Staged $45,000 represents +420% variance vs
+                historical 180-day avg.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel: Network Graph & Consensus Webhooks -->
+      <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+        <!-- Network Graph Visual representation -->
+        <div>
+          <span class="form-label"
+            style="display: block; margin-bottom: 8px; font-size: 0.68rem; color: var(--text-muted);">Consortium Network
+            Graph Visualizer</span>
+          <div
+            style="height: 140px; background: rgba(0,0,0,0.4); border: 1px solid var(--card-border); border-radius: 12px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+
+            <!-- Connection Lines -->
+            <svg style="position: absolute; top:0; left:0; width:100%; height:100%; z-index: 1;">
+              <line x1="80" y1="70" x2="210" y2="70" stroke="rgba(255, 30, 0, 0.4)" stroke-width="1.5"
+                stroke-dasharray="4,4" />
+              <line x1="210" y1="70" x2="310" y2="30" stroke="rgba(255, 255, 255, 0.15)" stroke-width="1.5" />
+              <line x1="210" y1="70" x2="310" y2="70" stroke="rgba(255, 255, 255, 0.15)" stroke-width="1.5" />
+              <line x1="210" y1="70" x2="310" y2="110" stroke="rgba(255, 255, 255, 0.15)" stroke-width="1.5" />
+            </svg>
+
+            <!-- Sender Node -->
+            <div style="position: absolute; left: 30px; top: 50px; text-align: center; z-index: 2;">
+              <div
+                style="width: 40px; height: 40px; background: rgba(0, 242, 254, 0.1); border: 2px solid var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; color: #fff;">
+                A.P</div>
+              <span style="font-size: 0.55rem; color: var(--text-muted); display: block; margin-top: 4px;">Arthur
+                (You)</span>
+            </div>
+
+            <!-- Suspected Mule Node -->
+            <div style="position: absolute; left: 190px; top: 50px; text-align: center; z-index: 2;">
+              <div
+                style="width: 40px; height: 40px; background: rgba(255, 30, 0, 0.15); border: 2px solid var(--danger); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: 700; color: #fff; animation: pulse 2s infinite;">
+                M</div>
+              <span
+                style="font-size: 0.55rem; color: var(--danger); display: block; margin-top: 4px; font-weight: 600;">Cymbal
+                Mule</span>
+            </div>
+
+            <!-- Sister Bank Victims Nodes -->
+            <div style="position: absolute; right: 30px; top: 15px; text-align: center; z-index: 2; opacity: 0.65;">
+              <div
+                style="width: 26px; height: 26px; background: #222; border: 1px solid #444; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.6rem; color: #aaa;">
+                V1</div>
+              <span style="font-size: 0.55rem; color: var(--text-muted); display: block; margin-top: 2px;">Bank A</span>
+            </div>
+            <div style="position: absolute; right: 30px; top: 57px; text-align: center; z-index: 2; opacity: 0.65;">
+              <div
+                style="width: 26px; height: 26px; background: #222; border: 1px solid #444; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.6rem; color: #aaa;">
+                V2</div>
+              <span style="font-size: 0.55rem; color: var(--text-muted); display: block; margin-top: 2px;">Bank B</span>
+            </div>
+            <div style="position: absolute; right: 30px; top: 97px; text-align: center; z-index: 2; opacity: 0.65;">
+              <div
+                style="width: 26px; height: 26px; background: #222; border: 1px solid #444; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.6rem; color: #aaa;">
+                V3</div>
+              <span style="font-size: 0.55rem; color: var(--text-muted); display: block; margin-top: 2px;">Bank C</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Consensus Webhook and Reg E Countdown SLA -->
+        <div style="font-size: 0.72rem; display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="color: var(--text-muted);">Reg E Hold Compliance:</span>
+            <span id="reg-e-sla-timer"
+              style="font-family: monospace; font-weight: 700; color: var(--warning);">23:59:54</span>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="color: var(--text-muted);">Consensus Webhook Alert:</span>
+            <span id="consensus-webhook-status"
+              style="font-weight: 700; color: var(--warning);">WAITING_CONFIRMATION</span>
+          </div>
+          <button class="action-btn" id="btn-request-consensus"
+            style="padding: 6px; font-size: 0.7rem; background: linear-gradient(135deg, var(--secondary), var(--primary)); width: 100%;">
+            Execute Consensus Verification Request
+          </button>
+        </div>
+
+        <div style="display: flex; gap: 10px; margin-top: 8px;">
+          <button class="btn-secondary" id="btn-triage-cancel"
+            style="flex: 1; font-size: 0.75rem; border-color: rgba(255,255,255,0.15);">Force Override (Pay)</button>
+          <button class="action-btn" id="btn-triage-block"
+            style="flex: 1.5; font-size: 0.75rem; background: linear-gradient(135deg, var(--danger), #ff1e00); color: #fff; cursor: not-allowed; opacity: 0.5;"
+            disabled>Consensus Block &amp; Refund</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Demo Control Center -->
+  <div class="demo-controller" id="demo-controller">
+    <div class="demo-ctrl-header">
+      <span>Demo Control Center</span>
+      <button id="toggle-demo-ctrl" class="demo-ctrl-close">×</button>
+    </div>
+    <button class="demo-ctrl-toggle-btn" id="btn-toggle-demo-collapsed">⚙</button>
+    <div class="demo-ctrl-body" id="demo-ctrl-body">
+      <div style="margin-bottom:10px;">
+        <label class="form-label"
+          style="display:block; margin-bottom:6px; font-size:0.7rem; color:var(--text-dark); text-transform:uppercase; letter-spacing:0.04em;">Select
+          Scenario:</label>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <button class="preset-query-pill" id="scenario-pill-shock"
+            style="font-size:0.72rem; padding:8px; text-align:left; border:1px solid var(--card-border); background:rgba(255,255,255,0.02); color:#fff; width:100%; cursor:pointer; font-family:inherit;">
+            Scenario 1: 'Flight to Yield' Shock
+          </button>
+          <button class="preset-query-pill" id="scenario-pill-contagion"
+            style="font-size:0.72rem; padding:8px; text-align:left; border:1px solid var(--card-border); background:rgba(255,255,255,0.02); color:#fff; width:100%; cursor:pointer; font-family:inherit; margin-top:4px;">
+            Scenario 2: 'Social Media Contagion'
+          </button>
+          <button class="preset-query-pill" id="scenario-pill-drain"
+            style="font-size:0.72rem; padding:8px; text-align:left; border:1px solid var(--card-border); background:rgba(255,255,255,0.02); color:#fff; width:100%; cursor:pointer; font-family:inherit; margin-top:4px;">
+            Scenario 3: 'Silent Wealth Drain'
+          </button>
+          <button class="preset-query-pill" id="scenario-pill-fraud"
+            style="font-size:0.72rem; padding:8px; text-align:left; border:1px solid var(--card-border); background:rgba(255,255,255,0.02); color:#fff; width:100%; cursor:pointer; font-family:inherit; margin-top:4px;">
+            Scenario 4: 'Coordinated Authorized Push Payment Scam'
+          </button>
+          <button class="preset-query-pill" id="scenario-pill-board"
+            style="font-size:0.72rem; padding:8px; text-align:left; border:1px solid var(--card-border); background:rgba(255,255,255,0.02); color:#fff; width:100%; cursor:pointer; font-family:inherit; margin-top:4px;">
+            Scenario 5: 'Boardroom Drill'
+          </button>
+        </div>
+      </div>
+      <button class="action-btn ctrl-btn" id="btn-trigger-anomaly"
+        style="background: linear-gradient(135deg, var(--danger), #ff5000); margin-top:4px;">Activate Scenario</button>
+      <button class="btn-secondary ctrl-btn" id="btn-reset-demo"
+        style="width: 100%; font-size: 0.8rem; padding: 8px; margin-top:6px;">Reset to Baseline</button>
+
+      <!-- Tabletop Guide Checklist (hidden by default) -->
+      <div id="tabletop-checklist-card" style="display:none; margin-top:14px; padding:14px; border:1px solid rgba(0, 242, 254, 0.25); background:rgba(0, 242, 254, 0.03); border-radius:12px;">
+        <div style="display:flex; flex-direction:column; gap:4px; margin-bottom:12px;">
+          <span style="font-weight:700; font-size:0.65rem; color:var(--primary); text-transform:uppercase; letter-spacing:0.04em;">Active Scenario Guide</span>
+          <span style="font-size:0.75rem; color:#fff; font-weight:600;" id="tabletop-scenario-title">Scenario 1: 'Flight to Yield' Competitor Shock</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; align-items:flex-start; gap:8px;">
+            <input type="checkbox" id="chk-step-1" style="cursor:pointer; margin-top: 3px;" disabled>
+            <label for="chk-step-1" style="font-size:0.7rem; color:#fff; cursor:pointer; line-height: 1.35; font-family: inherit;" id="label-step-1">
+              <strong>Step 1:</strong> Analyze runoff forecast metrics under high-stress beta levels. (Go to <a href="#forecasting" style="color:var(--primary); text-decoration:underline;">Runoff Forecasting</a>)
+            </label>
+          </div>
+          <div style="display:flex; align-items:flex-start; gap:8px;">
+            <input type="checkbox" id="chk-step-2" style="cursor:pointer; margin-top: 3px;" disabled>
+            <label for="chk-step-2" style="font-size:0.7rem; color:#fff; cursor:pointer; line-height: 1.35; font-family: inherit;" id="label-step-2">
+              <strong>Step 2:</strong> Swap dropdown selector to 'Nassau CRE ($280M)' to model rate retention drag. (Go to <a href="#optimization" style="color:var(--primary); text-decoration:underline;">Price Optimization</a>)
+            </label>
+          </div>
+          <div style="display:flex; align-items:flex-start; gap:8px;">
+            <input type="checkbox" id="chk-step-3" style="cursor:pointer; margin-top: 3px;" disabled>
+            <label for="chk-step-3" style="font-size:0.7rem; color:#fff; cursor:pointer; line-height: 1.35; font-family: inherit;" id="label-step-3">
+              <strong>Step 3:</strong> Authorize proposed 4.85% APY exception rates in Maker/Checker queue. (Go to <a href="#activation" style="color:var(--primary); text-decoration:underline;">Decision Activation Engine</a>)
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Deposit Intelligence Agent Floating Trigger Button -->
+  <button class="Agent-trigger-btn" id="btn-open-Agent" title="Deposit Intelligence Agent Assistant">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+  </button>
+
+  <!-- Deposit Intelligence Agent Slide-out Panel -->
+  <aside class="Agent-drawer" id="Agent-drawer">
+    <div class="Agent-drawer-header">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <div
+          style="width:28px; height:28px; border-radius:6px; background:linear-gradient(135deg, var(--secondary), var(--primary)); display:flex; align-items:center; justify-content:center;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" style="width:16px; height:16px;">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </div>
+        <span style="font-weight:700; font-size:0.95rem; font-family:'Outfit';">Deposit Intelligence Agent</span>
+      </div>
+      <button class="demo-ctrl-close" id="btn-close-Agent">×</button>
+    </div>
+
+    <div class="Agent-drawer-body" id="Agent-chat-body">
+      <!-- Bot bubble -->
+      <div class="chat-bubble bot-bubble">
+        Welcome, Walter Sobchak. Ask me anything about our deposit ledger exposure, or run a recommended analysis.
+      </div>
+
+      <!-- Preset queries container -->
+      <div class="preset-queries-container" id="preset-queries-box">
+        <span
+          style="font-size:0.7rem; text-transform:uppercase; color:var(--text-muted); font-weight:600; letter-spacing:0.05em; display:block; margin-bottom:8px;">Boardroom
+          Presets</span>
+        <button class="preset-query-pill" id="pill-boardroom-query-1"
+          style="margin-bottom: 6px; text-align: left; width: 100%;">
+          "Show uninsured exposure in Nassau County for accounts with risk score >80"
+        </button>
+        <button class="preset-query-pill" id="pill-boardroom-query-2"
+          style="margin-bottom: 6px; text-align: left; width: 100%;">
+          "What is our deposit concentration risk by industry sector for balances >$15M?"
+        </button>
+        <button class="preset-query-pill" id="pill-boardroom-query-3"
+          style="margin-bottom: 6px; text-align: left; width: 100%;">
+          "List top competitor outbound flows where competitor yield spread exceeds 100bps"
+        </button>
+        <button class="preset-query-pill" id="pill-boardroom-query-4"
+          style="margin-bottom: 6px; text-align: left; width: 100%; display: none;">
+          "Drill: Show projected 60-day commercial savings runoff over $250k and regional peer flows"
+        </button>
+      </div>
+
+      <!-- Simulated output container (initially hidden) -->
+      <div id="Agent-simulated-output" style="display:none; flex-direction:column; gap:16px; width:100%;">
+        <div class="execution-log" id="Agent-exec-log">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="chat-bubble bot-bubble" id="Agent-final-summary" style="display:none; margin-top:0;">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="looker-grid-card" id="Agent-looker-grid" style="display:none;">
+          <div class="looker-grid-header">
+            <span class="looker-badge">Looker Semantic Layer</span>
+            <span class="grid-query-time" id="Agent-grid-query-time">BigQuery Execution: 4.8ms</span>
+          </div>
+          <div id="Agent-looker-table-box">
+            <!-- Populated dynamically by JS -->
+          </div>
+          <div style="padding-top:14px; border-top:1px dashed var(--card-border); margin-top:10px;"
+            id="Agent-looker-action-box">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="Agent-drawer-footer">
+      <div class="chat-input-wrapper">
+        <input type="text" id="Agent-chat-input" placeholder="Type boardroom query..." readonly>
+        <button class="chat-send-btn" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            style="width:16px; height:16px;">
+            <polyline points="22 2 11 13 22 22"></polyline>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Modal: Maker/Checker Handoff -->
+  <div class="modal-overlay" id="maker-checker-modal">
+    <div class="modal-box"
+      style="width: 580px; max-height: 90vh; display: flex; flex-direction: column; background: rgba(9, 14, 37, 0.95); border: 1px solid var(--card-border); box-shadow: 0 10px 40px rgba(0,0,0,0.5); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);">
+      <h3 class="modal-title" style="font-family:'Outfit'; font-size:1.35rem; font-weight:700; color:#fff;">Draft
+        Exception Pricing Handoff</h3>
+      <p class="modal-desc" style="margin-bottom: 14px; font-size:0.8rem; color:var(--text-muted);">Maker/Checker
+        exception rate proposal compiled for CRM review.</p>
+
+      <div style="flex-grow: 1; overflow-y: auto; margin-bottom: 20px; text-align: left;">
+        <span class="form-label"
+          style="display:block; margin-bottom:6px; font-size:0.75rem; color:var(--text-muted); font-weight:600; text-transform:uppercase;">API
+          Payload JSON (FSC Salesforce Outflow)</span>
+        <pre id="maker-checker-payload"
+          style="background:#03050d; border:1px solid var(--card-border); border-radius:10px; padding:16px; font-family:monospace; font-size:0.75rem; color:#00f2fe; overflow-x:auto; margin-bottom:16px; line-height:1.4; white-space:pre-wrap;"></pre>
+
+        <div class="calc-result-box"
+          style="background:rgba(157, 78, 221, 0.05); border-color:rgba(157, 78, 221, 0.2); text-align:left; padding:12px 16px;">
+          <div
+            style="display:flex; align-items:center; gap:8px; font-size:0.72rem; font-weight:700; color:var(--secondary); text-transform:uppercase; margin-bottom:4px;">
+            <span class="pulse-dot"
+              style="background-color:var(--secondary); box-shadow:0 0 6px var(--secondary); margin:0; width:6px; height:6px;"></span>
+            CRM Handoff: Awaiting Operations VP Approval
+          </div>
+          <p style="font-size:0.7rem; color:var(--text-muted); line-height:1.4;">
+            Exception rates are locked in pending approval queue. Relationship Managers will receive tasks upon
+            operational confirmation.
+          </p>
+        </div>
+      </div>
+
+      <div class="modal-actions" style="margin-top: 0; border-top: 1px solid var(--card-border); padding-top: 20px;">
+        <button class="btn-secondary" id="maker-modal-close-btn">Close Queue</button>
+        <button class="action-btn" id="maker-modal-approve-btn"
+          style="background:linear-gradient(135deg, var(--success), #00b4d8);">Simulate Checker Approval (VP
+          Ops)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
